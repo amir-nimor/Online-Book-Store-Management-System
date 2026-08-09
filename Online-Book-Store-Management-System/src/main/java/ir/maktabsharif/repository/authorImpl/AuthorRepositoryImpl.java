@@ -1,0 +1,50 @@
+package ir.maktabsharif.repository.authorImpl;
+
+import ir.maktabsharif.exception.AuthorNotFoundException;
+import ir.maktabsharif.model.Authors;
+import ir.maktabsharif.util.HibernateConnection;
+import jakarta.persistence.EntityManager;
+
+import java.util.Optional;
+
+public class AuthorRepositoryImpl implements AuthorGenericRepository{
+    @Override
+    public Long save(Authors authors) {
+        return HibernateConnection.InTxReturn(em -> {
+            em.persist(authors);
+            return authors.getId();
+        });
+    }
+
+    @Override
+    public Optional<Authors> findById(Long aLong) {
+        return Optional.ofNullable(HibernateConnection.InTxReturn(em -> {
+            return em.find(Authors.class,aLong);
+        }));
+    }
+
+    @Override
+    public Optional<Authors> update(Authors authors) {
+        return Optional.ofNullable(HibernateConnection.InTxReturn(em -> {
+            Authors authors1 = em.find(Authors.class,authors.getId());
+
+            authors1.setBooks(authors.getBooks());
+            authors1.setFullName(authors.getFullName());
+            authors1.setProfile(authors.getProfile());
+            authors1.setPhonNumber(authors.getPhonNumber());
+
+            return authors1;
+        }));
+    }
+
+    @Override
+    public Long delete(Long aLong) {
+        EntityManager em = HibernateConnection.getEm();
+        Authors authors = em.find(Authors.class,aLong);
+        if (authors != null){
+            em.remove(authors);
+            return aLong;
+        }
+        throw new AuthorNotFoundException("Author not founded");
+    }
+}
