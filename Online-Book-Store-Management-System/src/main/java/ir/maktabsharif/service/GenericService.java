@@ -10,7 +10,7 @@ public interface GenericService <T extends BaseModel<ID>,ID extends Number>{
 
     Optional<T> update(T t);
 
-    void delete(ID id);
+    Long delete(ID id);
 
     T findByID(ID id);
 }

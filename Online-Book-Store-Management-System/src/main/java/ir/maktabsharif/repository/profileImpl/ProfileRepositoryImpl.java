@@ -32,6 +32,7 @@ public class ProfileRepositoryImpl implements ProfileGenericRepositoey{
             profile1.setAuthors(profile.getAuthors());
             profile1.setBiography(profile.getBiography());
             profile1.setEmail(profile.getEmail());
+            profile1.setId(profile.getId());
 
             return profile1;
         }));
@@ -39,12 +40,9 @@ public class ProfileRepositoryImpl implements ProfileGenericRepositoey{
 
     @Override
     public Long delete(Long aLong) {
-        EntityManager em = HibernateConnection.getEm();
-        Profile profile = em.find(Profile.class,aLong);
-        if (profile != null){
-            em.remove(profile);
+        return HibernateConnection.InTxReturn(em->{
+            em.remove(em.find(Profile.class, aLong));
             return aLong;
-        }
-        throw new ProfileNotFoundException("Profile not found");
+        });
     }
 }

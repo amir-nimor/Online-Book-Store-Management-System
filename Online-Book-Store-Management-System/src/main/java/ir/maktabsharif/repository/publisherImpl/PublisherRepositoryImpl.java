@@ -36,12 +36,9 @@ public class PublisherRepositoryImpl implements PublisherGenericRepository {
 
     @Override
     public Long delete(Long aLong) {
-        EntityManager em = HibernateConnection.getEm();
-        Publishers publishers = em.find(Publishers.class,aLong);
-        if (publishers != null){
-            em.remove(publishers);
+        return HibernateConnection.InTxReturn(em -> {
+            em.remove(em.find(Publishers.class,aLong));
             return aLong;
-        }
-        throw new PublisherNotFoundException("publisher not founded");
+        });
     }
 }

@@ -17,7 +17,7 @@ public class PublisherServiceImpl implements GenericService<Publishers,Long> {
         publisherRepository = new PublisherRepositoryImpl();
     }
 
-    private void validation(Publishers publishers){
+    public void validation(Publishers publishers){
         if (publishers.getPublisherName().isBlank())throw new BusinusException("publisher name is empty");
     }
 
@@ -43,7 +43,7 @@ public class PublisherServiceImpl implements GenericService<Publishers,Long> {
     }
 
     @Override
-    public void delete(Long aLong) {
+    public Long delete(Long aLong) {
 
         try {
             publisherRepository.delete(aLong);
@@ -52,6 +52,7 @@ public class PublisherServiceImpl implements GenericService<Publishers,Long> {
             throw new BusinusException("publisher operation delete is failed");
         }
 
+        return aLong;
     }
 
     @Override

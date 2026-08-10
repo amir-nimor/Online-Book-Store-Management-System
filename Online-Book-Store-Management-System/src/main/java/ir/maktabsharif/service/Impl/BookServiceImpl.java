@@ -5,7 +5,6 @@ import ir.maktabsharif.exception.BookNotFoundException;
 import ir.maktabsharif.exception.BusinusException;
 import ir.maktabsharif.exception.HibernateConnectionException;
 import ir.maktabsharif.model.Books;
-import ir.maktabsharif.repository.bookImpl.BookGenericRepository;
 import ir.maktabsharif.repository.bookImpl.BookRepositoryImpl;
 import ir.maktabsharif.service.GenericService;
 
@@ -19,9 +18,8 @@ public class BookServiceImpl implements GenericService<Books,Long> {
         bookRepository = new BookRepositoryImpl();
     }
 
-    private void validation(Books books ){
+    public void validation(Books books ){
         if (books.getISBN().isBlank())throw new BusinusException("book isbn is empty");
-        if (books.getAuthors()==null)throw new BusinusException("book author is empty");
         if (books.getPrice()==null)throw new BusinusException("book price is empty");
     }
 
@@ -31,6 +29,7 @@ public class BookServiceImpl implements GenericService<Books,Long> {
             validation(books);
             return bookRepository.save(books);
         }catch (BusinusException | HibernateConnectionException e){
+            e.printStackTrace();
             throw new BusinusException("Book operation save is failed");
         }
     }
@@ -46,10 +45,11 @@ public class BookServiceImpl implements GenericService<Books,Long> {
     }
 
     @Override
-    public void delete(Long aLong) {
+    public Long delete(Long aLong) {
         try {
             bookRepository.delete(aLong);
             System.out.println("Book id "+aLong+" deleted");
+            return aLong;
         }catch (BookNotFoundException | HibernateConnectionException e){
             throw new BusinusException("Book operation delete is failed!");
         }
@@ -59,10 +59,7 @@ public class BookServiceImpl implements GenericService<Books,Long> {
     public Books findByID(Long aLong) {
         try {
             Books books = bookRepository.findById(aLong).get();
-            if (books != null){
-                return books;
-            }
-            throw new BookNotFoundException("Book not founded");
+            return books;
         }catch (BookNotFoundException | HibernateConnectionException e){
             throw new BusinusException("Book operation findbyid is failed!");
         }

@@ -13,7 +13,7 @@ import java.util.Objects;
 public class Publishers extends BaseModel<Long> {
     private String publisherName;
 
-    @OneToMany
+    @OneToMany(mappedBy = "publishers")
     private List<Books> books;
 
     public Publishers(String publisherName, List<Books> books) {
@@ -61,7 +61,6 @@ public class Publishers extends BaseModel<Long> {
     public String toString() {
         return "Publishers{" +
                 "publisherName='" + publisherName + '\'' +
-                ", books=" + books +
                 '}';
     }
 }

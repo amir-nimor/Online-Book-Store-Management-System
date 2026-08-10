@@ -89,7 +89,6 @@ public class Books extends BaseModel<Long> {
                 "title='" + title + '\'' +
                 ", ISBN='" + ISBN + '\'' +
                 ", price=" + price +
-                ", authors=" + authors +
                 ", publishers=" + publishers +
                 '}';
     }

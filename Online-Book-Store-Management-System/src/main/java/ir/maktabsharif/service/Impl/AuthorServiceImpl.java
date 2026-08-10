@@ -17,9 +17,8 @@ public class AuthorServiceImpl implements GenericService<Authors ,Long> {
         authorRepository = new AuthorRepositoryImpl();
     }
 
-    private void validation(Authors authors){
+    public void validation(Authors authors){
         if (authors.getFullName().isBlank())throw new BusinusException("Author name is empty");
-        if (authors.getProfile()==null)throw new BusinusException("Author profile is empty");
     }
 
     @Override
@@ -43,13 +42,15 @@ public class AuthorServiceImpl implements GenericService<Authors ,Long> {
     }
 
     @Override
-    public void delete(Long aLong) {
+    public Long delete(Long aLong) {
         try {
             authorRepository.delete(aLong);
             System.out.println("Author id "+aLong+" deleted ");
+            return aLong;
         }catch (AuthorNotFoundException | HibernateConnectionException e){
             throw new BusinusException("Author operation delete is failed!");
         }
+
     }
 
     @Override

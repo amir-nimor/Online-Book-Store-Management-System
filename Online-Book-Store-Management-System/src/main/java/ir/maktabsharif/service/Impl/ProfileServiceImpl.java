@@ -1,12 +1,10 @@
 package ir.maktabsharif.service.Impl;
 
-import ir.maktabsharif.exception.AuthorNotFoundException;
 import ir.maktabsharif.exception.BusinusException;
 import ir.maktabsharif.exception.HibernateConnectionException;
 import ir.maktabsharif.exception.ProfileNotFoundException;
 import ir.maktabsharif.model.Profile;
 import ir.maktabsharif.repository.profileImpl.ProfileRepositoryImpl;
-import ir.maktabsharif.repository.publisherImpl.PublisherRepositoryImpl;
 import ir.maktabsharif.service.GenericService;
 
 import java.util.Optional;
@@ -20,9 +18,8 @@ public class ProfileServiceImpl implements GenericService<Profile, Long> {
     }
 
 
-    private void validation(Profile profile) {
+    public void validation(Profile profile) {
         if (profile.getEmail().isBlank()) throw new BusinusException("profile email is empty");
-        if (profile.getAuthors() == null) throw new BusinusException("profile author is empty");
     }
 
 
@@ -47,13 +44,14 @@ public class ProfileServiceImpl implements GenericService<Profile, Long> {
     }
 
     @Override
-    public void delete(Long aLong) {
+    public Long delete(Long aLong) {
         try {
             profileRepository.delete(aLong);
             System.out.println("Profile id "+aLong+" deleted");
         }catch (ProfileNotFoundException | HibernateConnectionException e){
             throw new BusinusException("Profile operation delete is failed!");
         }
+        return aLong;
     }
 
     @Override

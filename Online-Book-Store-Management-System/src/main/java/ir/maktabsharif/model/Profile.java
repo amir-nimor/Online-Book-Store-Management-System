@@ -70,7 +70,6 @@ public class Profile extends BaseModel<Long> {
         return "Profile{" +
                 "biography='" + biography + '\'' +
                 ", email='" + email + '\'' +
-                ", authors=" + authors +
                 '}';
     }
 }

@@ -6,6 +6,11 @@
     <persistence-unit name="Book Store">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
+        <class>ir.maktabsharif.model.Profile</class>
+        <class>ir.maktabsharif.model.Authors</class>
+        <class>ir.maktabsharif.model.Books</class>
+        <class>ir.maktabsharif.model.Publishers</class>
+
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
@@ -14,7 +19,7 @@
             <property name="jakarta.persistence.jdbc.password" value="Nima.s.1"/>
 
 
-            <property name="hbm2ddl.auto" value="update"/>
+            <property name="hibernate.hbm2ddl.auto" value="create"/>
             <property name="hibernate.format_sql" value="true"/>
             <property name="hibernate.show_sql" value="true"/>
             <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>

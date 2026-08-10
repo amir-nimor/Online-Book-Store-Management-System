@@ -11,7 +11,7 @@ public class Authors extends BaseModel<Long> {
     private String fullName;
     private String phonNumber;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(
             name = "profile_id",
             unique = true
@@ -80,7 +80,6 @@ public class Authors extends BaseModel<Long> {
         return "Authors{" +
                 "fullName='" + fullName + '\'' +
                 ", phonNumber='" + phonNumber + '\'' +
-                ", profile=" + profile +
                 ", books=" + books +
                 '}';
     }
